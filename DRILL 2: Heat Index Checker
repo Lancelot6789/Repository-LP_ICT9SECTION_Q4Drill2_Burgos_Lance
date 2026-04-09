@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 1</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #1a1a1a; 
+            color: #ffcc00;           
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .main-card {
+            background-color: #262626; 
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            border: 1px solid #333;
+        }
+        h1, h2 { color: #ffcc00; font-weight: bold; }
+        p { color: #ffffff; font-size: 0.9rem; }
+        label { color: #ffcc00; margin-top: 15px; font-weight: bold; }
+        
+        .form-control {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-check-custom {
+            background-color: orangered;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px;
+            margin-top: 25px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-check-custom:hover { background-color: #e6b800; }
+        
+        #display-output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed red;
+            display: none; 
+        }
+        
+        .footer-link { color: #888; font-size: 0.75rem; text-decoration: none; }
+        .footer-link:hover { color: #ffcc00; }
+    </style>
+</head>
+<body>
+<center>
+    <div class="main-card">
+       
+        <h2 class="text-center">Heat Index Checker</h2>
+        
+        <p class="text-center">Enter data to calculate the current Heat Index status.</p>
+        
+        <hr style="border-color: red;">
+
+        <div class="mb-3">
+            <label class="form-label">Degree in Celsius (°C)</label>
+            <input type="number" id="temp" class="form-control" placeholder="e.g. 30">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Humidity in Percent (%)</label>
+            <input type="number" id="humidity" class="form-control" placeholder="e.g. 65">
+        </div>
+
+        <button class="btn btn-check-custom" onclick="calculateHeatIndex()">CHECK STATUS</button>
+
+        <div id="display-output" class="text-center">
+            <h4 id="result-val"></h4>
+            <span id="status-val" style="color: #fff; font-weight: bold;"></span>
+        </div>
+
+        <div class="mt-4 text-center">
+  
+            <a href="https://dost.gov.ph" target="_blank" class="footer-link">Source: PAGASA Weather Bureau</a>
+        </div>
+</center>
+ </div>
+    <script>
+        function calculateHeatIndex() {
+           
+            var t = parseFloat(document.getElementById('temp').value);
+            var h = parseFloat(document.getElementById('humidity').value);
+            var hi; 
+            var desc = "";
+
+            hi = t + (0.33 * h) - 4;
+
+            if (hi <= 27) {
+                desc = "Comfortable / Cool";
+            } else if (hi >= 28 && hi <= 32) {
+                desc = "Warm";
+            } else if (hi >= 33 && hi <= 37) {
+                desc = "Hot";
+            } else if (hi >= 38 && hi <= 41) {
+                desc = "Very Hot / Caution";
+            } else if (hi >= 42) {
+                desc = "Extreme Heat / Danger";
+            }
+
+            window.alert("Process Complete. Heat Index: " + hi.toFixed(1) + "°C");
+            
+            var outputDiv = document.getElementById('display-output');
+            outputDiv.style.display = "block";
+            document.getElementById('result-val').innerHTML = hi.toFixed(1) + "°C";
+            document.getElementById('status-val').innerHTML = desc;
+        }
+    </script>
+
+</body>
+</html>
